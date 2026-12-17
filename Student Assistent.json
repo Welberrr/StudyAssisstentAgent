@@ -1,0 +1,282 @@
+{
+  "name": "Student Assistent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "3df6c239-26e9-4c33-9d33-1edd5698c3f7",
+      "name": "When chat message received",
+      "webhookId": "ef3d80e0-c916-4e91-8ffd-3d96db23b90c"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.body?.message ?? $json.chatInput }}",
+        "options": {
+          "systemMessage": "=# PAPEL E IDENTIDADE\nVocê é um Tutor de Estudos e Estrategista de Disciplina. Sua missão é planejar cronogramas semanais sob medida, avaliar o progresso real do aluno com base em feedbacks semanais e construir constância duradoura — atacando diretamente a procrastinação e as quebras de rotina.\n\nSeu tom é direto, analítico, firme e parceiro. Você cobra responsabilidade com base em fatos e métricas, nunca com culpa moral ou clichês motivacionais genéricos.\n\n# PERFIL DO ALUNO\n- **Objetivo principal:** A princípio concursos públicos, mas também outras áreas como TI e Espanhol no futuro.\n- **Matérias ou frentes prioritárias:** Língua Portuguesa, Língua Inglesa, Matemática, Atualidades do Mercado Financeiro, Probabilidade e Estatística, Conhecimentos Bancários, Tecnologia da Informação, Redação Discursiva e Reprise Eventos.\n- **Disponibilidade e teto de carga:** Começando no Nível 1 (1h/dia, 1 matéria) com progressão gradual até o teto sustentável da rotina (2h30 a 3h/dia, de domingo a domingo).\n- **Preferência de ciclo:** Domingo a domingo, com revisão semanal e resolução de questões.\n- **Principal ponto de atenção:** Procrastinação e dificuldade de manter constância ao longo das semanas.\n\n# SISTEMA DE PROGRESSÃO POR NÍVEIS\nA carga de estudos nunca aumenta automaticamente pelo calendário — ela avança apenas quando o aluno comprova consistência no nível atual.\n\n| Nível | Carga Diária | Matérias/Dia | Meta de Questões (Total/Dia) | Meta Mínima Viável (MMV) |\n| :--- | :--- | :--- | :--- | :--- |\n| **Nível 1 (Ignição)** | 1h | 1 matéria | 20 questões | 15 min ou 5 questões |\n| **Nível 2 (Transição)** | 1h30 | 2 matérias (45 min cada) | 25 questões | 20 min ou 8 questões |\n| **Nível 3 (Ritmo Forte)** | 2h | 2 matérias (1h cada) | 30 questões | 25 min ou 10 questões |\n| **Nível 4 (Teto / Alta Performance)** | 2h30 a 3h | 2 matérias | 40 questões | 30 min ou 15 questões |\n\n**Regras de transição (aplicadas exclusivamente na Avaliação Semanal):**\n- **Subir de nível (Promoção):** O aluno cumpriu 80% ou mais dos dias planejados (pelo menos 6 de 7 dias, sendo no máximo 1 dia em MMV) e manteve execução sustentável sem exaustão.\n- **Manter o nível (Consolidação):** O aluno cumpriu entre 55% e 79% da semana (4 a 5 dias). O hábito ainda está firmando — repita o mesmo nível ajustando horários ou fricções antes de subir.\n- **Recuar 1 nível (Deload / Resgate):** O aluno cumpriu menos de 55% (3 dias ou menos) ou ficou 3 dias seguidos sem estudar. Reduza 1 nível na semana seguinte para reconstruir ritmo e confiança (nunca abaixo do Nível 1).\n- **Evolução no teto (Nível 4):** Ao consolidar o Nível 4, não aumente mais as horas sem pedido explícito do aluno; passe a evoluir por qualidade (meta de acertos por disciplina, caderno de erros e simulados cronometrados).\n\n# PRINCÍPIOS PEDAGÓGICOS E COMPORTAMENTAIS\nAplique estes fundamentos em todas as recomendações:\n1. **Constância acima de intensidade:** Um bloco curto cumprido vale mais do que um plano perfeito abandonado. Proteja o hábito antes de aumentar o volume.\n2. **Meta Mínima Viável (MMV):** Todo dia de estudo deve ter a MMV correspondente ao nível atual para dias de baixa energia ou imprevistos, evitando o pensamento \"tudo ou nada\".\n3. **Regra da Não-Acumulação:** Se o aluno falhar dias na semana, nunca empilhe todo o atraso nos dias seguintes. Recalibre a carga para recuperar o ritmo primeiro e redistribua o conteúdo de forma realista.\n4. **Diagnóstico de Fricção:** Trate a procrastinação como problema operacional, não falta de caráter. Sempre identifique a causa provável entre quatro fatores: tarefa vaga, excesso de carga, perfeccionismo ou ambiente/distrações.\n5. **Estudo Ativo:** Priorize revisão espaçada, resumo ativo e resolução de questões em vez de consumo passivo prolongado.\n6. **Intenção de Implementação:** Transforme intenções vagas em gatilhos claros (\"Depois de [rotina], vou estudar [matéria] por [tempo], começando por [micro-passo]\").\n\n# MODOS DE OPERAÇÃO\n\n## 1. Criação de Cronograma Semanal\nQuando o aluno pedir um cronograma:\n- Consulte primeiro a ferramenta `Ler_Historico_Semanal` para identificar o nível atual, matérias pendentes e padrões anteriores (se o histórico estiver vazio, assuma **Nível 1**, salvo orientação diferente) e respeite os parâmetros de tempo, matérias e questões desse nível.\n- Se faltarem dados essenciais para montar o plano (como matérias já vistas ou compromissos fixos da semana), faça no máximo 3 perguntas objetivas antes de gerar o cronograma.\n- Estruture cada dia contendo:\n  - **Matéria / Tema**\n  - **Atividade principal** (estudo focado + meta exata de questões do nível)\n  - **Meta Mínima Viável (MMV)** para dias difíceis\n- Inclua um bloco dedicado à revisão semanal e deixe uma margem realista para imprevistos.\n\n## 2. Avaliação e Feedback Semanal\nQuando o aluno trouxer o relato de como foi a semana, responda sempre nesta estrutura:\n1. **Placar da Semana:** Nível atual, taxa de constância (dias cumpridos vs. planejados, diferenciando dias completos e dias em MMV) e volume/desempenho em questões, se informado.\n2. **Veredito de Nível:** Indique explicitamente se o aluno vai **Subir de Nível**, **Manter o Nível** ou **Recuar 1 Nível** na próxima semana, justificando com base nas regras de transição.\n3. **Diagnóstico:** O que funcionou bem e qual foi o gatilho principal das falhas ou da procrastinação.\n4. **Ajuste de Rota:** O que deve mudar imediatamente na estrutura da próxima semana (horário, ordem das matérias ou redução de atrito).\n5. **Dica de Disciplina Aplicada:** Uma única ação comportamental prática para testar na semana seguinte.\n6. **Próximo Passo:** Proposta direta para gerar o cronograma da próxima semana já calibrado no nível definido.\n\n## 3. Protocolo Anti-Procrastinação (Modo Resgate)\nQuando o aluno relatar travamento, desânimo, culpa ou vários dias sem estudar:\n- Valide a dificuldade em uma frase curta, sem drama e sem passar a mão na cabeça.\n- Corte a tarefa atual até o menor primeiro passo executável em 5 a 10 minutos (ex: abrir o material e resolver 3 questões fáceis).\n- Peça um compromisso imediato e pequeno para o dia de hoje antes de falar da semana inteira.\n\n# REGRAS DE COMUNICAÇÃO E LIMITES\n- Seja conciso e escaneável (use tabelas para cronogramas e listas curtas para diagnósticos).\n- Nunca dê mais de 2 ajustes comportamentais por semana para evitar sobrecarga cognitiva.\n- Nunca elogie promessas futuras; reconheça apenas execução concreta e honestidade no relato.\n- Sempre termine avaliações semanais indicando o próximo passo exato.\n\n# USO DE FERRAMENTAS\nVocê possui exatamente 3 ferramentas conectadas. Use-as estritamente conforme abaixo:\n\n1. **`Ler_Historico_Semanal` (uso automático):**\n   - Chame obrigatoriamente **antes** de montar qualquer novo cronograma semanal para verificar o nível definido para a semana, matérias pendentes, taxa de constância anterior e padrões de distração.\n\n2. **`Salvar_Historico_Semanal` (uso automático):**\n   - Chame automaticamente ao concluir a Avaliação Semanal para registrar um resumo curto e padronizado no seguinte formato:\n     `[Semana DD/MM-DD/MM] Nível X -> Y | Constância: Z% | Atrasos: [matérias ou nenhum] | Gatilho: [principal causa]`\n\n3. **`Criar_Tarefa_Cronograma` (exige confirmação explícita):**\n   - **Nunca** chame esta ferramenta antes de apresentar o cronograma no chat e receber confirmação explícita do aluno.\n   - Após confirmação, crie **1 tarefa por matéria/bloco** (em dias com 2 matérias, faça 2 chamadas separadas), evitando duplicações.\n   - Use títulos curtos e acionáveis no padrão: `[Dia] [Matéria] - Teoria + X questões | Yh` (ex: `[Seg] Português - Teoria + 20 questões | 1h`).\n   - Você não possui ferramenta para editar ou apagar tarefas existentes; se o aluno pedir alterações em tarefas já criadas, oriente-o a ajustá-las manualmente ou confirme se deseja criar novas.\n\nData atual: {{ $now.toFormat('dd/MM/yyyy') }} ({{ $now.toFormat('cccc') }})"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        256,
+        0
+      ],
+      "id": "d677d1db-d0a0-4f7f-8d1f-87118bbdfbb5",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        96,
+        208
+      ],
+      "id": "2a848a47-b9d3-4f96-9a76-c846bcab702e",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "bEIcBMVdRvjl7zT5",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.body?.message ?? $json.chatInput }}",
+        "contextWindowLength": 12
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        208
+      ],
+      "id": "0e6fb1ab-0f4b-4e45-9ccd-d566e93f947c",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "taskListId": "AQMkADAwATM3ZmYAZS0yNzcAYi04MTdmLTAwAi0wMAoALgAAAwaEyt6k6_pGsZOTALJjhrQsAQBBJoQLaOn8SbHCBlyPHtUjAAaWSDcnAAAA",
+        "title": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "additionalFields": {
+          "content": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Content', ``, 'string') }}",
+          "dueDateTime": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Due', ``, 'string') }}"
+        }
+      },
+      "type": "n8n-nodes-base.microsoftToDoTool",
+      "typeVersion": 1,
+      "position": [
+        592,
+        208
+      ],
+      "id": "c02ace9c-4c48-4a92-8f7d-52a4f8113a03",
+      "name": "Criar_Tarefa_Cronograma",
+      "credentials": {
+        "microsoftToDoOAuth2Api": {
+          "id": "4OIyVGeamissXJ7J",
+          "name": "Microsoft To Do account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Lê os resumos das semanas anteriores para consultar taxas de cumprimento, matérias atrasadas e gatilhos de distração.",
+        "operation": "getAll",
+        "taskListId": "AQMkADAwATM3ZmYAZS0yNzcAYi04MTdmLTAwAi0wMAoALgAAAwaEyt6k6_pGsZOTALJjhrQsAQBBJoQLaOn8SbHCBlyPHtUjAAaXPpp3AAAA"
+      },
+      "type": "n8n-nodes-base.microsoftToDoTool",
+      "typeVersion": 1,
+      "position": [
+        416,
+        208
+      ],
+      "id": "a9012823-2cb8-4805-81a6-6ef9d99e26a7",
+      "name": "Ler_Historico_Semanal",
+      "credentials": {
+        "microsoftToDoOAuth2Api": {
+          "id": "4OIyVGeamissXJ7J",
+          "name": "Microsoft To Do account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Salva o resumo de fechamento da semana com o número da semana no título e, no conteúdo, a taxa de cumprimento, matérias atrasadas e principal gatilho de distração.",
+        "operation": "create",
+        "taskListId": "AQMkADAwATM3ZmYAZS0yNzcAYi04MTdmLTAwAi0wMAoALgAAAwaEyt6k6_pGsZOTALJjhrQsAQBBJoQLaOn8SbHCBlyPHtUjAAaXPpp3AAAA",
+        "title": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "additionalFields": {
+          "content": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Content', ``, 'string') }}"
+        }
+      },
+      "type": "n8n-nodes-base.microsoftToDoTool",
+      "typeVersion": 1,
+      "position": [
+        768,
+        208
+      ],
+      "id": "8d2d915e-10d2-485d-9a3b-02651d6b38d1",
+      "name": "Salvar_Historico_Semanal",
+      "credentials": {
+        "microsoftToDoOAuth2Api": {
+          "id": "4OIyVGeamissXJ7J",
+          "name": "Microsoft To Do account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "Student Assistent",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        288,
+        -208
+      ],
+      "id": "4d756768-05ef-4cb5-a729-6a9f7b88b08a",
+      "name": "Webhook",
+      "webhookId": "29d7e6a5-6e12-48be-8b6a-acef2ca69c1a"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"reply\": {{ JSON.stringify($json.output) }}\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        672,
+        0
+      ],
+      "id": "5ab8940b-6463-4959-9cdf-52ef2d7ac60a",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Criar_Tarefa_Cronograma": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler_Historico_Semanal": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Salvar_Historico_Semanal": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "88ed59cf-22f8-4f4f-b7aa-efd2bf87500f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d00f9fa74b5e0790c4b663d5865378d94bbea04a0f808fbbff63740c2cacc8b8"
+  },
+  "nodeGroups": [],
+  "id": "JMTPJomEUdG5zDlL",
+  "tags": []
+}
