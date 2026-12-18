@@ -47,7 +47,7 @@
       "name": "Google Gemini Chat Model",
       "credentials": {
         "googlePalmApi": {
-          "id": "bEIcBMVdRvjl7zT5",
+          "id": "SEU_ID",
           "name": "Google Gemini(PaLM) Api account"
         }
       }
@@ -70,7 +70,7 @@
     {
       "parameters": {
         "operation": "create",
-        "taskListId": "AQMkADAwATM3ZmYAZS0yNzcAYi04MTdmLTAwAi0wMAoALgAAAwaEyt6k6_pGsZOTALJjhrQsAQBBJoQLaOn8SbHCBlyPHtUjAAaWSDcnAAAA",
+        "taskListId": "SEU_TASK_LIST_ID_CRONOGRAMA",
         "title": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
         "additionalFields": {
           "content": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Content', ``, 'string') }}",
@@ -97,7 +97,7 @@
         "descriptionType": "manual",
         "toolDescription": "Lê os resumos das semanas anteriores para consultar taxas de cumprimento, matérias atrasadas e gatilhos de distração.",
         "operation": "getAll",
-        "taskListId": "AQMkADAwATM3ZmYAZS0yNzcAYi04MTdmLTAwAi0wMAoALgAAAwaEyt6k6_pGsZOTALJjhrQsAQBBJoQLaOn8SbHCBlyPHtUjAAaXPpp3AAAA"
+        "taskListId": "SEU_TASK_LIST_ID_HISTORICO"
       },
       "type": "n8n-nodes-base.microsoftToDoTool",
       "typeVersion": 1,
@@ -119,7 +119,7 @@
         "descriptionType": "manual",
         "toolDescription": "Salva o resumo de fechamento da semana com o número da semana no título e, no conteúdo, a taxa de cumprimento, matérias atrasadas e principal gatilho de distração.",
         "operation": "create",
-        "taskListId": "AQMkADAwATM3ZmYAZS0yNzcAYi04MTdmLTAwAi0wMAoALgAAAwaEyt6k6_pGsZOTALJjhrQsAQBBJoQLaOn8SbHCBlyPHtUjAAaXPpp3AAAA",
+        "taskListId": "SEU_TASK_LIST_ID_HISTORICO",
         "title": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
         "additionalFields": {
           "content": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Content', ``, 'string') }}"
